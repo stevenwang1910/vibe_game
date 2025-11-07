@@ -15,31 +15,91 @@ body {
 }
 
 /* 动画效果 */
-@keyframes pieceSelect {n  0% {n    transform: scale(1);n    box-shadow: 0 0 0 rgba(255, 215, 0, 0.5);n  }n  50% {n    transform: scale(1.1);n    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);n  }n  100% {n    transform: scale(1);n    box-shadow: 0 0 0 rgba(255, 215, 0, 0.5);n  }}n
-@keyframes movePiece {n  0% {n    opacity: 0.7;n    transform: translateY(-20px);n  }n  100% {n    opacity: 1;n    transform: translateY(0);n  }}n
-@keyframes capturePiece {n  0% {n    transform: scale(1);n    opacity: 1;n  }n  50% {n    transform: scale(1.2);n    opacity: 0.5;n  }n  100% {n    transform: scale(0);n    opacity: 0;n  }}n
-@keyframes gameOver {n  0% {n    transform: scale(0.8);n    opacity: 0;n  }n  100% {n    transform: scale(1);n    opacity: 1;n  }}n
+@keyframes pieceSelect {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 215, 0, 0.5);
+  }
+}
 
-/* 棋子选中动画 */n.piece-selected {
-  animation: pieceSelect 0.3s ease-in-out;n}
+@keyframes movePiece {
+  0% {
+    opacity: 0.7;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-/* 棋子移动动画 */n.piece-moved {
-  animation: movePiece 0.3s ease-in-out;n}
+@keyframes capturePiece {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
 
-/* 吃子动画 */n.piece-captured {
-  animation: capturePiece 0.3s ease-in-out;n}
-
-/* 游戏结束动画 */n.game-over {
-  animation: gameOver 0.5s ease-in-out;n}
-
-/* 合法走棋位置闪烁 */n.valid-move {
-  animation: pulse 1s infinite;n}
+@keyframes gameOver {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
 
 @keyframes pulse {
   0% {
     opacity: 0.5;
-  }n  50% {
+  }
+  50% {
     opacity: 0.8;
-  }n  100% {
+  }
+  100% {
     opacity: 0.5;
-  }n}
+  }
+}
+
+/* 棋子选中动画 */
+.piece-selected {
+  animation: pieceSelect 0.3s ease-in-out;
+}
+
+/* 棋子移动动画 */
+.piece-moved {
+  animation: movePiece 0.3s ease-in-out;
+}
+
+/* 吃子动画 */
+.piece-captured {
+  animation: capturePiece 0.3s ease-in-out;
+}
+
+/* 游戏结束动画 */
+.game-over {
+  animation: gameOver 0.5s ease-in-out;
+}
+
+/* 合法走棋位置闪烁 */
+.valid-move {
+  animation: pulse 1s infinite;
+}

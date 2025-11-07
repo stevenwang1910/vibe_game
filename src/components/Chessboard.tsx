@@ -124,10 +124,10 @@ const Chessboard: React.FC<ChessboardProps> = ({ gameState, onCellClick, cellSiz
                 cx={x * cellSize + cellSize / 2}
                 cy={y * cellSize + cellSize / 2}
                 r={cellSize / 2.5}
-                fill={piece.color === 'red' ? '#FF4444' : '#000000'}
-                stroke={piece.color === 'red' ? '#CC0000' : '#333333'}
+                fill={piece.color === 'red' ? '#E53935' : '#212121'}
+                stroke={piece.color === 'red' ? '#B71C1C' : '#424242'}
                 strokeWidth="3"
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)' }}
                 onClick={() => onCellClick(position)}
                 className="piece-moved"
               >
@@ -145,7 +145,7 @@ const Chessboard: React.FC<ChessboardProps> = ({ gameState, onCellClick, cellSiz
                 fontSize={cellSize * 0.65}
                 fontWeight="bold"
                 fill={piece.color === 'red' ? '#FFFFFF' : '#FFFFFF'}
-                style={{ cursor: 'pointer', userSelect: 'none', fontFamily: 'serif' }}
+                style={{ cursor: 'pointer', userSelect: 'none', fontFamily: 'Microsoft YaHei, SimHei, serif' }}
                 onClick={() => onCellClick(position)}
               >
                 {piece.color === 'red' ? pieceNames[piece.type] : blackPieceNames[piece.type]}
@@ -161,28 +161,6 @@ const Chessboard: React.FC<ChessboardProps> = ({ gameState, onCellClick, cellSiz
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      {/* 楚河汉界 */}
-      <div
-        style={{
-          width: TOTAL_WIDTH,
-          height: cellSize * 0.8,
-          background: 'linear-gradient(135deg, #F0D9B5 0%, #D2B48C 50%, #F0D9B5 100%)',
-          display: 'flex',
-          justifyContent: 'space-around',
-          alignItems: 'center',
-          fontSize: cellSize * 0.45,
-          fontWeight: 'bold',
-          color: '#8B4513',
-          border: '4px solid #8B4513',
-          borderBottom: 'none',
-          borderRadius: '4px 4px 0 0',
-          boxShadow: '0 5px 20px rgba(0, 0, 0, 0.2) inset'
-        }}
-      >
-        <span style={{ textShadow: '1px 1px 2px rgba(255, 255, 255, 0.5)' }}>楚河</span>
-        <span style={{ textShadow: '1px 1px 2px rgba(255, 255, 255, 0.5)' }}>汉界</span>
-      </div>
-
       {/* 棋盘 */}
       <svg
         width={TOTAL_WIDTH}
@@ -218,6 +196,40 @@ const Chessboard: React.FC<ChessboardProps> = ({ gameState, onCellClick, cellSiz
             />
           ))}
         </g>
+
+        {/* 楚河汉界 */}
+        <rect
+          x="0"
+          y={4 * cellSize}
+          width={TOTAL_WIDTH}
+          height={2 * cellSize}
+          fill="#F0D9B5"
+          stroke="none"
+        />
+        <text
+          x={TOTAL_WIDTH * 0.25}
+          y={5 * cellSize}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fontSize={cellSize * 0.5}
+          fontWeight="bold"
+          fill="#8B4513"
+          fontFamily="serif"
+        >
+          楚河
+        </text>
+        <text
+          x={TOTAL_WIDTH * 0.75}
+          y={5 * cellSize}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fontSize={cellSize * 0.5}
+          fontWeight="bold"
+          fill="#8B4513"
+          fontFamily="serif"
+        >
+          汉界
+        </text>
 
         {/* 格子和棋子 */}
         {renderCells()}
