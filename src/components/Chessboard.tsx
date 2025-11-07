@@ -187,13 +187,22 @@ const Chessboard: React.FC<ChessboardProps> = ({ gameState, onCellClick, cellSiz
 
           {/* 竖线 */}
           {Array.from({ length: BOARD_WIDTH + 1 }, (_, x) => (
-            <line
-              key={`v-${x}`}
-              x1={x * cellSize}
-              y1="0"
-              x2={x * cellSize}
-              y2={TOTAL_HEIGHT}
-            />
+            <g key={`v-${x}`}>
+              {/* 上半部分竖线 */}
+              <line
+                x1={x * cellSize}
+                y1="0"
+                x2={x * cellSize}
+                y2={4 * cellSize}
+              />
+              {/* 下半部分竖线 */}
+              <line
+                x1={x * cellSize}
+                y1={6 * cellSize}
+                x2={x * cellSize}
+                y2={TOTAL_HEIGHT}
+              />
+            </g>
           ))}
         </g>
 
@@ -207,26 +216,26 @@ const Chessboard: React.FC<ChessboardProps> = ({ gameState, onCellClick, cellSiz
           stroke="none"
         />
         <text
-          x={TOTAL_WIDTH * 0.25}
+          x={TOTAL_WIDTH * 0.3}
           y={5 * cellSize}
           textAnchor="middle"
           dominantBaseline="middle"
-          fontSize={cellSize * 0.5}
+          fontSize={cellSize * 0.6}
           fontWeight="bold"
           fill="#8B4513"
-          fontFamily="serif"
+          fontFamily="Microsoft YaHei, SimHei, serif"
         >
           楚河
         </text>
         <text
-          x={TOTAL_WIDTH * 0.75}
+          x={TOTAL_WIDTH * 0.7}
           y={5 * cellSize}
           textAnchor="middle"
           dominantBaseline="middle"
-          fontSize={cellSize * 0.5}
+          fontSize={cellSize * 0.6}
           fontWeight="bold"
           fill="#8B4513"
-          fontFamily="serif"
+          fontFamily="Microsoft YaHei, SimHei, serif"
         >
           汉界
         </text>
