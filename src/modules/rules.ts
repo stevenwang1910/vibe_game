@@ -1,4 +1,4 @@
-import { Piece, Position, Color, PieceType } from '../types';
+import { Piece, Position, Color } from '../types';
 import { Board } from './board';
 
 export class Rules {
